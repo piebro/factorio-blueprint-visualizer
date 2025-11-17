@@ -112,7 +112,9 @@ async function setup(){
     }
   });
 
-  newBlueprintString(START_EXAMPLE_BLUEPRINT);
+  const paramsString = window.location.search;
+  const searchParams = new URLSearchParams(paramsString);
+  newBlueprintString(searchParams.get("bp") ?? START_EXAMPLE_BLUEPRINT);
   showBlueprint();
 
   // Add click handler for random color palette button
